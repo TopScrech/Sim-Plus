@@ -5,6 +5,7 @@ import ScrechKit
 struct MenuBarContent: View {
     @Environment(SimulatorsController.self) private var controller
     @Environment(DeepLinksController.self) private var deepLinks
+    @Environment(UpdateController.self) private var updates
     @Environment(\.openWindow) private var openWindow
 
     @AppStorage("CRLastSimulatorUDID") private var lastSimulatorUDID = ""
@@ -48,6 +49,12 @@ struct MenuBarContent: View {
             Text("Settings...")
         }
         .keyboardShortcut(",")
+
+        Button("Check for updates") {
+            openMainWindow()
+            Task { await updates.checkForUpdates() }
+        }
+        .disabled(updates.isCheckingForUpdates)
 
         Button("Quit Sim+") {
             NSApp.terminate(nil)

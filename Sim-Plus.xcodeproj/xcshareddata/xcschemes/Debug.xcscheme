@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "511BA57823F3FFEA00E3E660"
-               BuildableName = "Control Room.app"
+               BuildableName = "Sim-Plus.app"
                BlueprintName = "macOS"
                ReferencedContainer = "container:Sim-Plus.xcodeproj">
             </BuildableReference>
@@ -55,7 +55,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "511BA57823F3FFEA00E3E660"
-            BuildableName = "Control Room.app"
+            BuildableName = "Sim-Plus.app"
             BlueprintName = "macOS"
             ReferencedContainer = "container:Sim-Plus.xcodeproj">
          </BuildableReference>
@@ -72,7 +72,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "511BA57823F3FFEA00E3E660"
-            BuildableName = "Control Room.app"
+            BuildableName = "Sim-Plus.app"
             BlueprintName = "macOS"
             ReferencedContainer = "container:Sim-Plus.xcodeproj">
          </BuildableReference>

@@ -15,12 +15,17 @@
   "packages": [
     {
       "kind": "remote",
+      "repository": "https://github.com/TopScrech/AutoUpdate",
+      "version": {
+        "up-to-next-major-version": "1.2.2",
+      },
+    }, {
+      "kind": "remote",
       "repository": "https://github.com/TopScrech/swift-update.git",
       "version": {
-        "up-to-next-major-version": "1.1.2"
-      }
-    },
-    {
+        "up-to-next-major-version": "1.1.2",
+      },
+    }, {
       "kind": "remote",
       "repository": "https://github.com/sindresorhus/KeyboardShortcuts",
       "version": {
@@ -74,13 +79,8 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        {
-          "path": "<PRODUCTS>/Package Update Tools.bundle",
-          "id": "70626FAA928D322AED86699B",
-          "type": "wrapper.cfbundle",
-          "index": false
-        },
-        { "path": "<PRODUCTS>/Control Room.app", "id": "511BA57923F3FFEA00E3E660", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Package Update Tools.bundle", "id": "70626FAA928D322AED86699B", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/Sim-Plus.app", "id": "511BA57923F3FFEA00E3E660", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/Unit Tests.xctest", "id": "B07F584E23F9F83800256D5D", "type": "wrapper.cfbundle", "index": false },
       ],
     }, {
@@ -97,33 +97,27 @@
     {
       "name": "Package Update Tools",
       "id": "FBA404FA683B9A99B18A88BB",
-      "product": "id:70626FAA928D322AED86699B",
-      "build-phases": [],
+      "product": "Products/Package Update Tools.bundle",
       "product-type": "bundle",
       "dependencies": [
-        {
-          "kind": "package",
-          "package": "swift-update",
-          "product-name": "swift-update"
-        }
+        { "kind": "package", "package": "swift-update", "product-name": "swift-update" },
       ],
       "build-settings": {
-        "SDKROOT": "macosx",
-        "SUPPORTED_PLATFORMS": "macosx",
-        "MACOSX_DEPLOYMENT_TARGET": "13.0",
         "CODE_SIGNING_ALLOWED": "NO",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "MACOSX_DEPLOYMENT_TARGET": "13.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "dev.topscrech.Sim-Plus.PackageUpdateTools",
         "PRODUCT_NAME": "Package Update Tools",
-        "SKIP_INSTALL": "YES"
-      }
-    },
-    {
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "macosx",
+      },
+    }, {
       "name": "Check Package Updates",
       "id": "C015EAD66ED4EC023606C0D2",
       "kind": "aggregate",
       "dependencies": [
-        "Package Update Tools"
+        "Package Update Tools",
       ],
       "build-phases": [
         {
@@ -131,20 +125,19 @@
           "name": "Check Package Updates",
           "run-on-every-build": true,
           "shell": "/bin/sh",
-          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true"
-        }
+          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true",
+        },
       ],
       "build-settings": {
         "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
         "SDKROOT": "macosx",
         "SKIP_INSTALL": "YES",
-        "SUPPORTED_PLATFORMS": "macosx"
-      }
-    },
-    {
+        "SUPPORTED_PLATFORMS": "macosx",
+      },
+    }, {
       "name": "macOS",
       "id": "511BA57823F3FFEA00E3E660",
-      "product": "Products/Control Room.app",
+      "product": "Products/Sim-Plus.app",
       "product-type": "application",
       "last-swift-migration": "11.3",
       "dependencies": [
@@ -166,7 +159,7 @@
             "export RESOURCES_DIR=\"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"",
             "export CONTRIBUTORS_FILE=\"${RESOURCES_DIR}/contributors.json\"",
             "if [ ! -f \"${CONTRIBUTORS_FILE}\" ]; then",
-            "    curl \"https://api.github.com/repos/twostraws/ControlRoom/stats/contributors\" -H \"Accept: application/vnd.github.v3+json\" > \"${CONTRIBUTORS_FILE}\"",
+            "    curl \"https://api.github.com/repos/TopScrech/Sim-Plus/stats/contributors\" -H \"Accept: application/vnd.github.v3+json\" > \"${CONTRIBUTORS_FILE}\"",
             "fi",
             "",
           ],
@@ -175,6 +168,10 @@
       ],
       "package-product-members": [
         {
+          "package": "AutoUpdate",
+          "product-name": "AutoUpdate",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "KeyboardShortcuts",
           "product-name": "KeyboardShortcuts",
           "build-phase": { "build-phase": "frameworks" },
@@ -211,7 +208,7 @@
         "MACOSX_DEPLOYMENT_TARGET": "14",
         "ONLY_ACTIVE_ARCH[config=Release]": "YES",
         "PRODUCT_BUNDLE_IDENTIFIER": "dev.topscrech.Sim-Plus",
-        "PRODUCT_NAME": "Control Room",
+        "PRODUCT_NAME": "Sim-Plus",
         "SUPPORTED_PLATFORMS": "macosx",
         "SUPPORTS_MACCATALYST": "NO",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
@@ -227,12 +224,7 @@
       "test-host-target": "macOS",
       "dependencies": [
         "Check Package Updates",
-        {
-          "kind": "package",
-          "package": "SwiftLintPlugins",
-          "product-name": "SwiftLintBuildToolPlugin",
-          "product-type": "build-tool-plugin"
-        },
+        { "kind": "package", "package": "SwiftLintPlugins", "product-name": "SwiftLintBuildToolPlugin", "product-type": "build-tool-plugin" },
         "macOS",
       ],
       "build-phases": [
@@ -258,7 +250,7 @@
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_VERSION": "6.0",
-        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Control Room.app/Contents/MacOS/Control Room",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Sim-Plus.app/Contents/MacOS/Sim-Plus",
       },
     },
   ],
@@ -318,7 +310,7 @@
     "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
     "GCC_WARN_UNUSED_FUNCTION": "YES",
     "GCC_WARN_UNUSED_VARIABLE": "YES",
-    "MACOSX_DEPLOYMENT_TARGET": "11.0",
+    "MACOSX_DEPLOYMENT_TARGET": "14",
     "MARKETING_VERSION": "1.0",
     "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
     "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",

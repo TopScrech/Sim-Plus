@@ -90,4 +90,5 @@ struct MainView: View {
         .environment(preferences)
         .environment(DeepLinksController())
         .environment(UIState.shared)
+        .environment(UpdateController())
 }

@@ -23,7 +23,7 @@ struct AboutView: View {
                 .aspectRatio(1.0, contentMode: .fit)
                 .frame(64)
 
-            Text("Control Room")
+            Text("Sim-Plus")
                 .bold()
 
             Text("Version \(appVersion) (\(appBuild))")

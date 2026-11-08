@@ -2,17 +2,25 @@
     <img src="Working/logo.png" alt="Sim-Plus logo" width="400" />
 </p>
 
-Control Room is a macOS app that lets you control the simulators for iOS, tvOS, and watchOS – their UI appearance, status bar configuration, and more. It wraps Apple’s own **simctl** command-line tool, so you’ll need Xcode installed
+Sim-Plus is a macOS app that lets you control the simulators for iOS, tvOS, and watchOS – their UI appearance, status bar configuration, and more. It wraps Apple’s own **simctl** command-line tool, so you’ll need Xcode installed
 
-You’ll need Xcode 27 or later to build and use Control Room on your Mac
+You’ll need Xcode 27 or later to build and use Sim-Plus on your Mac
 
 ## Installation
 
-To try Control Room yourself, download the code and build it through Xcode. It’s built using SwiftUI, so you’ll need macOS Big Sur in order to run it. You will also need Xcode installed, because it relies on the **simctl** command being present – if you see an error that you’re missing the command line tools, go to Xcode's Preferences, choose the Locations tab, then make sure Xcode is selected for Command Line Tools
+To try Sim-Plus yourself, download the code and build it through Xcode. It’s built using SwiftUI, so you’ll need macOS Big Sur in order to run it. You will also need Xcode installed, because it relies on the **simctl** command being present – if you see an error that you’re missing the command line tools, go to Xcode's Preferences, choose the Locations tab, then make sure Xcode is selected for Command Line Tools
+
+## Updates
+
+Sim-Plus checks GitHub releases on launch and every 24 hours, then shows the release notes before installing an available update
+
+Use **Check for updates** in the app menu, menu bar, or Settings → Updates to check manually — Settings also includes pre-release and GitHub proxy options
+
+To distribute an update, publish a semantic version tag such as `v1.1.0` in `TopScrech/Sim-Plus` and attach the signed, notarized `Sim-Plus-1.1.0.zip` produced by `release_sim-plus.sh` — the app’s marketing version must match the release
 
 ## Features
 
-Control Room is packed with features to help you develop apps more effectively, including:
+Sim-Plus is packed with features to help you develop apps more effectively, including:
 
 - Taking screenshots and movies, optionally adding the device bezels to your screenshots
 - Adjusting the system time and date to whatever you want, including Apple’s preferred 9:41
@@ -43,6 +51,6 @@ If you spot any errors please open an issue and let us know which macOS and Xcod
 **Please ensure that SwiftLint returns no errors or warnings before you send in changes**
 
 ## Credits
-Control Room was originally designed and built by Paul Hudson, and is copyright © Paul Hudson 2023
+Based on the original app designed and built by Paul Hudson, copyright © Paul Hudson 2023
 
-Many other folks have contributed features, fixes, and more to make Control Room what it is today. Control Room is built on top of Apple’s **simctl** command – the team who built that deserve the real credit here
+Many other folks have contributed features, fixes, and more to make Sim-Plus what it is today. Sim-Plus is built on top of Apple’s **simctl** command – the team who built that deserve the real credit here

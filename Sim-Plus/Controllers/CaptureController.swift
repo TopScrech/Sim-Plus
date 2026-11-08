@@ -66,7 +66,7 @@ class CaptureController {
 
         let dateString = formatter.string(from: Date.now)
 
-      return settings.saveURL.url.appending(path: "ControlRoom-\(dateString).\(format.rawValue)")
+      return settings.saveURL.url.appending(path: "Sim-Plus-\(dateString).\(format.rawValue)")
     }
 
     /// Starts recording video of the device, saving it to the desktop
@@ -162,6 +162,6 @@ class CaptureController {
 
         let dateString = formatter.string(from: Date.now)
 
-        return "ControlRoom-\(dateString).mp4"
+        return "Sim-Plus-\(dateString).mp4"
     }
 }

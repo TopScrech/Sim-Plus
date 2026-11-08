@@ -8,6 +8,7 @@ struct SimPlusApp: App {
     @State var preferences: Preferences
     @State var controller: SimulatorsController
     @State var deepLinks = DeepLinksController()
+    @State private var updates = UpdateController()
 
     init() {
         let preferences = Preferences()
@@ -20,24 +21,38 @@ struct SimPlusApp: App {
     }
 
     var body: some Scene {
-        Window("Control Room", id: "main") {
+        @Bindable var updates = updates
+
+        Window("Sim-Plus", id: "main") {
             MainView()
                 .environment(controller)
                 .environment(preferences)
                 .environment(UIState.shared)
                 .environment(deepLinks)
+                .environment(updates)
+                .task { updates.startAutomaticChecks() }
+                .sheet(isPresented: $updates.isMainUpdatePromptPresented, onDismiss: discardDismissedUpdate) {
+                    UpdateSheet()
+                        .environment(updates)
+                        .interactiveDismissDisabled(updates.isCheckingForUpdates)
+                }
+                .alert(updates.statusAlert?.title ?? "", isPresented: $updates.isMainStatusAlertPresented) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text(updates.statusAlert?.message ?? "")
+                }
         }
         .commands {
             SimulatorCommands()
             SidebarCommands()
 
             CommandGroup(replacing: .appInfo) {
-                Button("About Control Room") {
+                Button("About Sim-Plus") {
                     let authors = Bundle.main.authors
 
                     if authors.isNotEmpty {
                         let content = NSViewController()
-                        content.title = "Control Room"
+                        content.title = "Sim-Plus"
                         let view = NSHostingView(rootView: AboutView(authors: authors))
                         view.frame.size = view.fittingSize
                         content.view = view
@@ -49,19 +64,29 @@ struct SimPlusApp: App {
                         NSApp.orderFrontStandardAboutPanel(nil)
                     }
                 }
+
+                CheckForUpdatesButtonView()
+                    .environment(updates)
             }
         }
 
         Settings {
             SettingsView()
                 .environment(preferences)
+                .environment(updates)
         }
 
         MenuBarExtra("Sim+", systemImage: "iphone", isInserted: $wantsMenuBarIcon) {
             MenuBarContent()
                 .environment(controller)
                 .environment(deepLinks)
+                .environment(updates)
         }
+    }
+
+    private func discardDismissedUpdate() {
+        guard !updates.isUpdatePromptPresented, !updates.isCheckingForUpdates else { return }
+        Task { await updates.dismissUpdatePrompt() }
     }
 
     private func registerGlobalShortcuts() {

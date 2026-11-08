@@ -34,7 +34,7 @@ class MainWindowController: NSWindowController {
 
         window.setFrameAutosaveName("Main Window")
         window.contentView = NSHostingView(rootView: windowContent())
-        window.title = "Control Room"
+        window.title = "Sim-Plus"
 //        window.isMovableByWindowBackground = true
 
         // disable the system-generated tab bar menu items, because we can't use them
@@ -74,7 +74,7 @@ class MainWindowController: NSWindowController {
     }
 
     @IBAction func showHelp(_ sender: Any) {
-        NSWorkspace.shared.open(URL(string: "https://github.com/twostraws/ControlRoom")!)
+        NSWorkspace.shared.open(URL(string: "https://github.com/TopScrech/Sim-Plus")!)
     }
 }
 

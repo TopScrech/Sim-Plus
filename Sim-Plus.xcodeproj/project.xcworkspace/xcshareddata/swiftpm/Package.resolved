@@ -1,6 +1,15 @@
 {
-  "originHash" : "275caa1828cbb26e57fea283c06b050dffeaa35c408968b5c49ce398f29fba86",
+  "originHash" : "6958389f54b49a9b0b7723d7e70396d9159c934a5a0df07565a0a827e40ca316",
   "pins" : [
+    {
+      "identity" : "autoupdate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/TopScrech/AutoUpdate",
+      "state" : {
+        "revision" : "f04ab453a5f515857958384ea512125ba6f21d9d",
+        "version" : "1.2.2"
+      }
+    },
     {
       "identity" : "keyboardshortcuts",
       "kind" : "remoteSourceControl",

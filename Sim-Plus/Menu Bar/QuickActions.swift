@@ -8,7 +8,7 @@ enum QuickActions {
         "aps": {
             "alert": {
                 "body": "Hello, World!",
-                "title": "From Control Room"
+                "title": "From Sim-Plus"
             }
         }
     }

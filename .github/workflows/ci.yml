@@ -15,4 +15,4 @@ jobs:
           xcode-select -p
       - name: Build and test
         run: |
-          xcodebuild clean build analyze test -project ControlRoom.xcodeproj -scheme 'Debug - ControlRoom' -destination 'platform=macOS' CONFIGURATION_BUILD_DIR=$(pwd)/build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO | xcpretty
+          xcodebuild clean build analyze test -project Sim-Plus.xcodeproj -scheme 'Debug' -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/Sim-Plus-DerivedData" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO | xcpretty

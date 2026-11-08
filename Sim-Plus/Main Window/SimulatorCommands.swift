@@ -41,7 +41,7 @@ struct SimulatorCommands: Commands {
 
         CommandGroup(replacing: .help) {
             Button("Project GitHub", systemImage: "questionmark.circle") {
-                if let url = URL(string: "https://github.com/twostraws/ControlRoom") {
+                if let url = URL(string: "https://github.com/TopScrech/Sim-Plus") {
                     openURL(url)
                 }
             }
